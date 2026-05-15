@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Centro Odontológico Clinioral en Santa Marta — Ortodoncia, Endodoncia, Implantes, Blanqueamiento y más. Pide tu cita hoy.">
+  <title>Clinioral | Centro Odontológico · Santa Marta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #1B4F8A;
+      --primary-light: #2E7BC4;
+      --primary-dark: #0D2F5A;
+      --secondary: #00A39E;
+      --secondary-light: #00C4BF;
+      --accent: #E3F2FD;
+      --accent2: #E0F7F5;
+      --bg: #FFFFFF;
+      --bg-alt: #F6FAFE;
+      --text: #1A2940;
+      --text-muted: #5A7094;
+      --border: #DCE8F5;
+      --shadow: 0 4px 24px rgba(27,79,138,0.08);
+      --shadow-lg: 0 12px 48px rgba(27,79,138,0.15);
+      --radius: 16px;
+      --radius-sm: 8px;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { font-family: var(--font-sans); color: var(--text); background: var(--bg); line-height: 1.6; overflow-x: hidden; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-alt); }
+    ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 3px; }
+
+    h1, h2, h3, h4 { font-family: var(--font-serif); line-height: 1.2; }
+
+    .section-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--secondary); margin-bottom: 0.75rem; }
+    .section-title { font-size: clamp(2rem, 4vw, 3rem); color: var(--text); margin-bottom: 1rem; }
+    .section-subtitle { font-size: 1.05rem; color: var(--text-muted); max-width: 580px; line-height: 1.7; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 100px 0; }
+
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .stagger-1 { transition-delay: 0.1s; } .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; } .stagger-4 { transition-delay: 0.4s; }
+    .stagger-5 { transition-delay: 0.5s; } .stagger-6 { transition-delay: 0.6s; }
+    .stagger-7 { transition-delay: 0.7s; }
+
+    /* NAV */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 18px 0; transition: all var(--transition); }
+    .nav.scrolled { background: rgba(255,255,255,0.93); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 1px 24px rgba(27,79,138,0.1); padding: 12px 0; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-icon { width: 36px; height: 36px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .nav-logo-text { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+    .nav-logo-text span { color: var(--secondary); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; transition: color var(--transition); }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta { background: var(--primary); color: white; padding: 10px 22px; border-radius: 100px; text-decoration: none; font-size: 0.875rem; font-weight: 600; transition: all var(--transition); box-shadow: 0 4px 16px rgba(27,79,138,0.3); }
+    .nav-cta:hover { background: var(--primary-light); transform: translateY(-1px); }
+    .nav-mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    .lang-switcher { display: flex; align-items: center; gap: 2px; }
+    .lang-btn { background: none; border: none; cursor: pointer; font-size: 1.35rem; padding: 4px 5px; border-radius: 8px; opacity: 0.4; transition: opacity 0.2s, background 0.2s; line-height: 1; }
+    .lang-btn:hover { opacity: 0.85; background: rgba(0,0,0,0.06); }
+    .lang-btn.active { opacity: 1; }
+
+    /* HERO (Scroll Video) */
+    .scroll-video-hero { height: 500vh; position: relative; padding: 0; }
+    .scroll-video-sticky { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; background: var(--primary-dark); }
+    .scroll-video-sticky video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); transform-origin: center center; z-index: 1; opacity: 1; }
+    .hero-video-overlay { position: absolute; inset: 0; z-index: 3; background: rgba(0,0,0,0.42); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px; }
+    .hero-video-content { max-width: 720px; width: 100%; animation: heroContentIn 1.1s ease 0.3s both; }
+    @keyframes heroContentIn { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    .scroll-progress-bar { position: absolute; bottom: 0; left: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.15); z-index: 3; }
+    .scroll-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary-light), var(--secondary)); transition: width 0.05s linear; }
+
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,163,158,0.22); border: 1px solid rgba(0,163,158,0.45); color: rgba(255,255,255,0.92); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 100px; margin-bottom: 24px; }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--secondary-light); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+    .hero-title { font-size: clamp(2.5rem, 5vw, 3.8rem); font-weight: 700; line-height: 1.1; color: white; margin-bottom: 20px; }
+    .hero-title em { font-style: italic; color: var(--secondary-light); }
+    .hero-subtitle { font-size: 1.1rem; color: rgba(255,255,255,0.82); line-height: 1.7; margin-bottom: 36px; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--primary); color: white; padding: 14px 28px; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all var(--transition); box-shadow: 0 4px 20px rgba(27,79,138,0.4); }
+    .btn-primary:hover { background: var(--primary-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(27,79,138,0.5); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.12); color: white; padding: 14px 28px; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: 0.95rem; border: 2px solid rgba(255,255,255,0.38); transition: all var(--transition); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.65); }
+
+    .hero-scroll-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.5); font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; animation: bounce 2s ease-in-out infinite; z-index: 4; pointer-events: none; }
+    @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+    @media (max-width: 768px) { .scroll-video-hero { height: 100vh; } .scroll-video-sticky { position: relative; } }
+    @media (prefers-reduced-motion: reduce) { .scroll-video-hero { height: 100vh; } .scroll-video-sticky { position: relative; } .hero-video-content { animation: none; } }
+
+    /* NOSOTROS */
+    .about { background: var(--bg-alt); }
+    .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-image-placeholder { border-radius: 24px; background: linear-gradient(135deg, #1B4F8A 0%, #00A39E 100%); aspect-ratio: 4/5; position: relative; overflow: hidden; box-shadow: var(--shadow-lg); display: flex; align-items: center; justify-content: center; color: white; flex-direction: column; text-align: center; padding: 40px; }
+    .about-image-placeholder::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 40%; background: linear-gradient(to top, rgba(0,0,0,0.2), transparent); }
+    .about-placeholder-label { font-size: 0.8rem; border: 1px solid rgba(255,255,255,0.4); padding: 4px 12px; border-radius: 100px; position: relative; z-index: 1; }
+    .about-text { font-size: 1.05rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
+    .about-highlights { list-style: none; margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+    .about-highlights li { display: flex; align-items: center; gap: 12px; font-weight: 500; color: var(--text); }
+    .about-highlights li::before { content: ''; width: 24px; height: 24px; border-radius: 50%; background: var(--accent2); border: 2px solid var(--secondary); flex-shrink: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2300A39E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; background-size: 12px; }
+
+    /* SERVICIOS */
+    .services { background: var(--bg); }
+    .services-header { text-align: center; margin-bottom: 60px; }
+    .services-header .section-subtitle { margin: 0 auto; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .service-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; transition: all var(--transition); position: relative; overflow: hidden; }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--secondary)); transform: scaleX(0); transform-origin: left; transition: transform var(--transition); }
+    .service-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: transparent; }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { width: 56px; height: 56px; background: var(--accent); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; transition: all var(--transition); color: var(--primary); }
+    .service-card:hover .service-icon { background: var(--primary); color: white; }
+    .service-name { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+    .service-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* HORARIOS */
+    .schedule { background: var(--primary-dark); }
+    .schedule-inner { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: start; }
+    .schedule-content .section-title { color: white; }
+    .schedule-content .section-label { color: var(--secondary-light); }
+    .schedule-content .section-subtitle { color: rgba(255,255,255,0.6); }
+    .schedule-table { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius); overflow: hidden; }
+    .schedule-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); transition: background var(--transition); }
+    .schedule-row:last-child { border-bottom: none; }
+    .schedule-row:hover { background: rgba(255,255,255,0.05); }
+    .schedule-day { font-weight: 500; color: rgba(255,255,255,0.85); font-size: 0.95rem; }
+    .schedule-time { font-size: 0.875rem; color: rgba(255,255,255,0.5); font-family: monospace; }
+    .schedule-closed { color: rgba(255,120,120,0.7); font-size: 0.875rem; font-style: italic; }
+
+    /* CONTACTO */
+    .contact { background: var(--bg-alt); }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .contact-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; margin-top: 32px; }
+    .contact-item { display: flex; gap: 16px; margin-bottom: 24px; }
+    .contact-item:last-child { margin-bottom: 0; }
+    .contact-item-icon { width: 44px; height: 44px; background: var(--accent); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--primary); }
+    .contact-item-text strong { display: block; font-weight: 600; color: var(--text); font-size: 0.875rem; margin-bottom: 2px; }
+    .contact-item-text span, .contact-item-text a { font-size: 0.9rem; color: var(--text-muted); text-decoration: none; line-height: 1.5; }
+    .contact-item-text a:hover { color: var(--primary); }
+
+    .contact-form { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; }
+    .contact-form h3 { font-size: 1.4rem; margin-bottom: 8px; color: var(--text); }
+    .form-subtitle { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 28px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-sans); font-size: 0.95rem; color: var(--text); background: var(--bg-alt); transition: border-color var(--transition), box-shadow var(--transition); outline: none; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(27,79,138,0.1); background: white; }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-submit { width: 100%; background: var(--primary); color: white; border: none; padding: 14px; border-radius: 100px; font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all var(--transition); box-shadow: 0 4px 16px rgba(27,79,138,0.3); }
+    .form-submit:hover { background: var(--primary-light); transform: translateY(-1px); }
+
+    /* GALERÍA */
+    .gallery { background: var(--bg-alt); }
+    .gallery-header { text-align: center; margin-bottom: 48px; }
+    .gallery-header .section-subtitle { margin: 0 auto; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .gallery-item { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); position: relative; display: block; text-decoration: none; }
+    .gallery-item img { width: 100%; height: 320px; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(13,47,90,0.95) 0%, rgba(13,47,90,0.5) 60%, transparent 100%); padding: 36px 20px 18px; transform: translateY(calc(100% - 48px)); transition: transform 0.35s ease; }
+    .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+    .gallery-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondary-light); margin-bottom: 4px; }
+    .gallery-service-name { font-family: var(--font-serif); font-size: 1.05rem; color: white; font-weight: 600; margin-bottom: 8px; }
+    .gallery-link-btn { font-size: 0.78rem; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 5px; }
+    .gallery-chip { display: inline-block; background: var(--secondary); color: white; font-size: 0.7rem; font-weight: 600; padding: 4px 10px; border-radius: 100px; letter-spacing: 0.06em; }
+
+    /* RESEÑAS */
+    .reviews { background: var(--bg-alt); }
+    .reviews-header { text-align: center; margin-bottom: 48px; }
+    .reviews-header .section-subtitle { margin: 0 auto; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .review-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 14px; transition: all var(--transition); }
+    .review-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: transparent; }
+    .review-header { display: flex; align-items: center; gap: 12px; }
+    .review-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; color: white; flex-shrink: 0; }
+    .review-meta strong { display: block; font-size: 0.9rem; color: var(--text); font-weight: 600; line-height: 1.3; }
+    .review-meta span { font-size: 0.75rem; color: var(--text-muted); }
+    .review-stars { color: #F59E0B; font-size: 1rem; letter-spacing: 1px; line-height: 1; }
+    .review-text { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; flex: 1; }
+    .review-badge { display: flex; align-items: center; gap: 6px; padding-top: 12px; border-top: 1px solid var(--border); margin-top: auto; }
+    .review-badge-text { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+    .reviews-footer { text-align: center; margin-top: 40px; }
+    .reviews-link { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); text-decoration: none; font-size: 0.875rem; font-weight: 600; border: 1.5px solid var(--border); padding: 10px 22px; border-radius: 100px; transition: all var(--transition); }
+    .reviews-link:hover { border-color: var(--primary); background: var(--accent); }
+    @media (max-width: 900px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .reviews-grid { grid-template-columns: 1fr; } }
+
+    /* MÉTODOS DE PAGO */
+    .payment-strip { background: var(--bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 32px 0; }
+    .payment-inner { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; justify-content: center; }
+    .payment-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+    .payment-cards { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .card-logo { height: 36px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: transform var(--transition), box-shadow var(--transition); }
+    .card-logo:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+    .payment-note { font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 16px; }
+
+    /* FOOTER */
+    .footer { background: var(--text); padding: 48px 0 24px; }
+    .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; text-decoration: none; }
+    .footer-logo-icon { width: 36px; height: 36px; background: var(--primary-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .footer-logo-text { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: white; }
+    .footer-desc { font-size: 0.875rem; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 280px; }
+    .footer-social { display: flex; gap: 12px; margin-top: 20px; }
+    .footer-social-link { width: 36px; height: 36px; background: rgba(255,255,255,0.08); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); text-decoration: none; transition: all var(--transition); }
+    .footer-social-link:hover { background: var(--primary-light); color: white; }
+    .footer-col h4 { font-size: 0.875rem; font-weight: 600; color: white; margin-bottom: 16px; letter-spacing: 0.05em; text-transform: uppercase; font-family: var(--font-sans); }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 0.875rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color var(--transition); }
+    .footer-links a:hover { color: rgba(255,255,255,0.9); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .footer-copyright { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+    /* WHATSAPP */
+    .whatsapp-float { position: fixed; bottom: 32px; right: 32px; z-index: 999; width: 56px; height: 56px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.5); text-decoration: none; animation: floatwa 3s ease-in-out infinite; transition: transform var(--transition); }
+    .whatsapp-float:hover { transform: scale(1.1) !important; }
+    @keyframes floatwa { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    /* MOBILE NAV DRAWER */
+    .mobile-nav { display: none; position: fixed; inset: 0; z-index: 2000; }
+    .mobile-nav-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.45); }
+    .mobile-nav-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(300px, 85vw); background: white; padding: 0; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); box-shadow: -8px 0 40px rgba(0,0,0,0.15); }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav.open .mobile-nav-panel { transform: translateX(0); }
+    .mobile-nav-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 20px 16px; border-bottom: 1px solid var(--border); }
+    .mobile-nav-close { background: none; border: none; cursor: pointer; padding: 6px; border-radius: 8px; color: var(--text-muted); transition: background var(--transition); }
+    .mobile-nav-close:hover { background: var(--accent); }
+    .mobile-nav-links { list-style: none; flex: 1; overflow-y: auto; padding: 12px 12px 0; }
+    .mobile-nav-links li a { display: flex; align-items: center; gap: 10px; padding: 14px 16px; color: var(--text); text-decoration: none; font-size: 1rem; font-weight: 500; border-radius: 10px; transition: background var(--transition), color var(--transition); }
+    .mobile-nav-links li a:hover { background: var(--accent); color: var(--primary); }
+    .mobile-nav-footer { padding: 16px; border-top: 1px solid var(--border); }
+    .mobile-nav-cta { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--primary); color: white; padding: 14px; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: 0.95rem; box-shadow: 0 4px 16px rgba(27,79,138,0.3); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .about-inner { grid-template-columns: 1fr; gap: 32px; }
+      .about-inner > img { aspect-ratio: 16/9; }
+      .schedule-inner { grid-template-columns: 1fr; gap: 36px; }
+      .contact-inner { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+      .gallery-overlay { transform: translateY(0); }
+    }
+    @media (max-width: 768px) {
+      section { padding: 60px 0; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-mobile-toggle { display: block; }
+      .services-grid { grid-template-columns: 1fr; }
+      .services-grid .service-card { padding: 24px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .whatsapp-float { bottom: 20px; right: 16px; width: 50px; height: 50px; }
+      .payment-inner { gap: 16px; }
+      .card-logo { height: 28px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item img { height: 260px; }
+      .contact-form { padding: 24px; }
+      .contact-card { padding: 24px; }
+      .schedule-inner .btn-primary { width: 100%; justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      section { padding: 48px 0; }
+      .container { padding: 0 16px; }
+      .hero-title { font-size: 1.9rem; }
+      .hero-subtitle { font-size: 0.95rem; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions a { justify-content: center; text-align: center; }
+      .hero-badge { font-size: 0.72rem; }
+      .section-title { font-size: 1.7rem; }
+      .schedule-table .schedule-row { padding: 13px 16px; }
+      .footer-inner { gap: 24px; }
+      .payment-inner { flex-direction: column; gap: 14px; }
+      .payment-cards { gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; transition: none; }
+      .whatsapp-float { animation: none; }
+      .hero-scroll-hint { animation: none; }
+      .hero-video-content { animation: none; }
+      .gallery-overlay { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#inicio" class="nav-logo">
+        <img src="assets/logo.jpg" alt="Centro Odontológico Clinioral" style="height:44px;width:auto;border-radius:6px;">
+      </a>
+      <ul class="nav-links">
+        <li><a href="#nosotros" data-i18n="nav_about">Nosotros</a></li>
+        <li><a href="#servicios" data-i18n="nav_services">Servicios</a></li>
+        <li><a href="#horarios" data-i18n="nav_hours">Horarios</a></li>
+        <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
+      </ul>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="es" aria-label="Español">🇨🇴</button>
+        <button class="lang-btn" data-lang="en" aria-label="English">🇺🇸</button>
+      </div>
+      <a href="https://wa.me/573008085248?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20una%20cita%20en%20Clinioral" class="nav-cta" id="navCta" target="_blank" rel="noopener" data-i18n="nav_cta">Pedir cita</a>
+      <button class="nav-mobile-toggle" aria-label="Menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A2940" stroke-width="2" stroke-linecap="round">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MENÚ MÓVIL -->
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-label="Menú de navegación">
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+  <div class="mobile-nav-panel">
+    <div class="mobile-nav-header">
+      <img src="assets/logo.jpg" alt="Clinioral" style="height:36px;width:auto;border-radius:4px;">
+      <div class="lang-switcher" style="margin-left:auto;margin-right:8px;">
+        <button class="lang-btn active" data-lang="es" aria-label="Español">🇨🇴</button>
+        <button class="lang-btn" data-lang="en" aria-label="English">🇺🇸</button>
+      </div>
+      <button class="mobile-nav-close" id="mobileNavClose" aria-label="Cerrar menú">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="#nosotros" class="mobile-nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <span data-i18n="nav_about">Nosotros</span>
+      </a></li>
+      <li><a href="#servicios" class="mobile-nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2C8 2 5 5.5 5 9c0 2 .5 3.5 1.5 5L8 18h8l1.5-4C18.5 12.5 19 11 19 9c0-3.5-3-7-7-7z"/></svg>
+        <span data-i18n="nav_services">Servicios</span>
+      </a></li>
+      <li><a href="#galeria" class="mobile-nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span data-i18n="nav_gallery">Galería</span>
+      </a></li>
+      <li><a href="#horarios" class="mobile-nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span data-i18n="nav_hours">Horarios</span>
+      </a></li>
+      <li><a href="#contacto" class="mobile-nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6z"/></svg>
+        <span data-i18n="nav_contact">Contacto</span>
+      </a></li>
+    </ul>
+    <div class="mobile-nav-footer">
+      <a href="https://wa.me/573008085248?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20una%20cita%20en%20Clinioral" class="mobile-nav-cta" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span data-i18n="mobile_cta">Pedir cita por WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO (Scroll Video) -->
+<section class="scroll-video-hero" id="inicio">
+  <div class="scroll-video-sticky">
+    <video id="heroVideo" src="assets/video-logo.mp4" poster="assets/foto-5.png"
+           playsinline muted loop autoplay preload="auto"></video>
+    <div class="hero-video-overlay" id="heroOverlay">
+      <div class="hero-video-content">
+        <div class="hero-badge" data-i18n="hero_badge">Centro Odontológico · Santa Marta</div>
+        <h1 class="hero-title" data-i18n-html="hero_title">Tu sonrisa <em>merece</em><br>el mejor cuidado</h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">En Clinioral tratamos cada paciente con dedicación y profesionalismo. Tecnología moderna y un equipo comprometido con tu salud bucal.</p>
+        <div class="hero-actions">
+          <a href="https://wa.me/573008085248?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20una%20cita%20en%20Clinioral" class="btn-primary" id="heroCta1" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span data-i18n="hero_cta1">Pedir cita por WhatsApp</span>
+          </a>
+          <a href="#servicios" class="btn-secondary" data-i18n="hero_cta2">Ver servicios</a>
+        </div>
+      </div>
+      <div class="hero-scroll-hint">
+        <span data-i18n="hero_scroll">Descubrir</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </div>
+    </div>
+    <div class="scroll-progress-bar">
+      <div class="scroll-progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="about" id="nosotros">
+  <div class="container">
+    <div class="about-inner">
+      <div class="reveal-left">
+        <img src="assets/foto-4.png" alt="Equipo Centro Odontológico Clinioral" style="width:100%;border-radius:24px;box-shadow:var(--shadow-lg);object-fit:cover;object-position:top;aspect-ratio:4/5;">
+      </div>
+      <div class="reveal">
+        <p class="section-label" data-i18n="about_label">Sobre nosotros</p>
+        <h2 class="section-title" data-i18n="about_title">Cuidamos tu salud bucal con dedicación</h2>
+        <p class="about-text" data-i18n="about_p1">En el Centro Odontológico Clinioral de Santa Marta nos dedicamos a brindar atención odontológica de calidad, combinando profesionalismo y calidez humana en cada consulta.</p>
+        <p class="about-text" data-i18n="about_p2">Contamos con profesionales comprometidos con tu bienestar, utilizando tecnología actualizada para ofrecerte tratamientos eficaces y seguros en un ambiente cómodo y tranquilo.</p>
+        <ul class="about-highlights">
+          <li data-i18n="about_li1">Tratamientos personalizados para cada paciente</li>
+          <li data-i18n="about_li2">Equipo profesional y comprometido</li>
+          <li data-i18n="about_li3">Atención de lunes a sábado</li>
+          <li data-i18n="about_li4">Ubicados en el corazón de Santa Marta, Magdalena</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="services-header reveal">
+      <p class="section-label" data-i18n="srv_label">Nuestros servicios</p>
+      <h2 class="section-title" data-i18n="srv_title">Todo lo que tu boca necesita</h2>
+      <p class="section-subtitle" data-i18n="srv_subtitle">Ofrecemos una amplia gama de tratamientos para cuidar tu salud bucal y darte la sonrisa que siempre quisiste.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal stagger-1" id="servicio-ortodoncia">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="9" width="4" height="6" rx="1"/>
+            <rect x="10" y="9" width="4" height="6" rx="1"/>
+            <rect x="17" y="9" width="4" height="6" rx="1"/>
+            <line x1="7" y1="12" x2="10" y2="12"/>
+            <line x1="14" y1="12" x2="17" y2="12"/>
+          </svg>
+        </div>
+        <h3 class="service-name" data-i18n="s1_name">Ortodoncia</h3>
+        <p class="service-desc" data-i18n="s1_desc">Alineación de dientes y corrección de la mordida mediante brackets o alineadores para una sonrisa funcional y estética.</p>
+      </div>
+
+      <div class="service-card reveal stagger-2">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C8.5 2 6 5 6 8.5c0 2 .5 3.5 1.5 4.5L9 17h6l1.5-4C17.5 12 18 10.5 18 8.5 18 5 15.5 2 12 2z"/>
+            <line x1="10" y1="17" x2="9" y2="22"/>
+            <line x1="14" y1="17" x2="15" y2="22"/>
+          </svg>
+        </div>
+        <h3 class="service-name" data-i18n="s2_name">Endodoncia</h3>
+        <p class="service-desc" data-i18n="s2_desc">Tratamiento de conductos para eliminar infecciones internas y salvar el diente natural, aliviando el dolor de forma efectiva.</p>
+      </div>
+
+      <div class="service-card reveal stagger-3">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3C7 3 5 5 5 7.5C5 9 5.5 10 6 11L7.5 15H16.5L18 11C18.5 10 19 9 19 7.5C19 5 17 3 15 3"/>
+            <line x1="12" y1="15" x2="12" y2="21"/>
+            <line x1="9" y1="21" x2="15" y2="21"/>
+          </svg>
+        </div>
+        <h3 class="service-name" data-i18n="s3_name">Extracción Dental</h3>
+        <p class="service-desc" data-i18n="s3_desc">Procedimiento seguro y mínimamente invasivo para la remoción de dientes dañados con manejo adecuado del dolor.</p>
+      </div>
+
+      <div class="service-card reveal stagger-4">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3C9 3 7 5.5 7 8c0 1.5.4 2.8 1.2 3.8L9.5 16h5L16 11.8C16.8 10.8 17 9.5 17 8c0-2.5-2-5-5-5z"/>
+            <line x1="20" y1="3" x2="22" y2="5"/><line x1="22" y1="3" x2="20" y2="5"/>
+            <line x1="3" y1="6" x2="5" y2="8"/><line x1="5" y1="6" x2="3" y2="8"/>
+          </svg>
+        </div>
+        <h3 class="service-name" data-i18n="s4_name">Limpieza e Higiene Bucodental</h3>
+        <p class="service-desc" data-i18n="s4_desc">Profilaxis dental profesional para eliminar sarro, placa y manchas, manteniendo tus dientes sanos y tu aliento fresco.</p>
+      </div>
+
+      <div class="service-card reveal stagger-5" id="servicio-protesis">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9C4 6 6 4 9 4C10.5 4 11.5 4.8 12 5.8C12.5 4.8 13.5 4 15 4C18 4 20 6 20 9C20 14 16 18 12 20C8 18 4 14 4 9Z"/>
+          </svg>
+        </div>
+        <h3 class="service-name" data-i18n="s5_name">Prótesis Dental</h3>
+        <p class="service-desc" data-i18n="s5_desc">Reposición de dientes perdidos con prótesis fijas o removibles diseñadas para restaurar la función masticatoria y la estética.</p>
+      </div>
+
+      <div class="service-card reveal stagger-6" id="servicio-blanqueamiento">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C9.5 2 7.5 4.5 7.5 7C7.5 8.5 8 9.5 8.8 10.5L10.5 15h3L15.2 10.5C16 9.5 16.5 8.5 16.5 7C16.5 4.5 14.5 2 12 2z"/>
+            <line x1="20" y1="2" x2="22" y2="4"/><line x1="22" y1="2" x2="20" y2="4"/>
+            <line x1="2" y1="5" x2="4" y2="7"/><line x1="4" y1="5" x2="2" y2="7"/>
+          </svg>
+        </div>
+        <h3 class="service-name" data-i18n="s6_name">Blanqueamiento Dental</h3>
+        <p class="service-desc" data-i18n="s6_desc">Tratamiento estético para aclarar el tono de tus dientes de manera segura y eficaz, logrando una sonrisa más brillante.</p>
+      </div>
+
+      <div class="service-card reveal stagger-7" id="servicio-implantes">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C9.5 2 8 4 8 6c0 1.5.5 2.5 1 3.2L10 14h4l1-4.8C15.5 8.5 16 7.5 16 6c0-2-1.5-4-4-4z"/>
+            <line x1="12" y1="14" x2="12" y2="22"/>
+            <line x1="9" y1="17" x2="15" y2="17"/>
+            <line x1="10" y1="20" x2="14" y2="20"/>
+          </svg>
+        </div>
+        <h3 class="service-name" data-i18n="s7_name">Implantes Dentales</h3>
+        <p class="service-desc" data-i18n="s7_desc">Reemplazo permanente de raíces dentales con titanio, para sostener coronas de apariencia y función completamente natural.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <p class="section-label" data-i18n="gal_label">Nuestros casos</p>
+      <h2 class="section-title" data-i18n="gal_title">Resultados reales de nuestros pacientes</h2>
+      <p class="section-subtitle" data-i18n="gal_subtitle">Cada sonrisa es un trabajo único. Estos son algunos de los tratamientos que hemos realizado en Clinioral.</p>
+    </div>
+    <div class="gallery-grid">
+      <a href="#servicio-ortodoncia" class="gallery-item reveal stagger-1">
+        <img src="assets/foto-1.png" alt="Tratamiento de ortodoncia — antes y después">
+        <div class="gallery-overlay">
+          <p class="gallery-tag" data-i18n="gal_tag_ab">Caso real · Antes y después</p>
+          <p class="gallery-service-name" data-i18n="s1_name">Ortodoncia</p>
+          <span class="gallery-link-btn"><span data-i18n="gal_link">Ver servicio</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a href="#servicio-protesis" class="gallery-item reveal stagger-2">
+        <img src="assets/foto-2.png" alt="Reconstrucción de bordes por desgaste — antes y después">
+        <div class="gallery-overlay">
+          <p class="gallery-tag" data-i18n="gal_tag_ab">Caso real · Antes y después</p>
+          <p class="gallery-service-name" data-i18n="s5_name">Prótesis Dental</p>
+          <span class="gallery-link-btn"><span data-i18n="gal_link">Ver servicio</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a href="#servicio-blanqueamiento" class="gallery-item reveal stagger-3">
+        <img src="assets/foto-3.png" alt="Diseño de sonrisa — antes y después">
+        <div class="gallery-overlay">
+          <p class="gallery-tag" data-i18n="gal_tag_ab">Caso real · Antes y después</p>
+          <p class="gallery-service-name" data-i18n="gal_s3">Diseño de Sonrisa</p>
+          <span class="gallery-link-btn"><span data-i18n="gal_link">Ver servicio</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a href="#servicio-implantes" class="gallery-item reveal stagger-4">
+        <img src="assets/foto-6.png" alt="Resultado de implante dental">
+        <div class="gallery-overlay">
+          <p class="gallery-tag" data-i18n="gal_tag_final">Caso real · Resultado final</p>
+          <p class="gallery-service-name" data-i18n="s7_name">Implantes Dentales</p>
+          <span class="gallery-link-btn"><span data-i18n="gal_link">Ver servicio</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section class="reviews" id="resenas">
+  <div class="container">
+    <div class="reviews-header reveal">
+      <p class="section-label" data-i18n="rev_label">Reseñas de Google</p>
+      <h2 class="section-title" data-i18n="rev_title">Lo que dicen nuestros pacientes</h2>
+      <p class="section-subtitle" data-i18n="rev_subtitle">Opiniones reales de pacientes en Google Maps. Todos los tratamientos, una misma experiencia.</p>
+    </div>
+    <div class="reviews-grid">
+
+      <div class="review-card reveal stagger-1">
+        <div class="review-header">
+          <div class="review-avatar" style="background:#1B4F8A;">J</div>
+          <div class="review-meta">
+            <strong>Juan Sebastián Rojas</strong>
+            <span>Hace 9 meses</span>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Excelente servicio, desde que entras te reciben con una sonrisa. Responden rápido por WhatsApp y lo mejor fue lo eficientes y profesionales a la hora de tratar mi problema.</p>
+        <div class="review-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          <span class="review-badge-text">Google Maps</span>
+        </div>
+      </div>
+
+      <div class="review-card reveal stagger-2">
+        <div class="review-header">
+          <div class="review-avatar" style="background:#00A39E;">C</div>
+          <div class="review-meta">
+            <strong>Cristian Miranda</strong>
+            <span>Hace 3 meses</span>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Excelente, y muy buena atención al paciente, otorgando una buena ortodoncia a todos.</p>
+        <div class="review-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          <span class="review-badge-text">Google Maps</span>
+        </div>
+      </div>
+
+      <div class="review-card reveal stagger-3">
+        <div class="review-header">
+          <div class="review-avatar" style="background:#7C3AED;">G</div>
+          <div class="review-meta">
+            <strong>Geraldine Aguilar Sánchez</strong>
+            <span>Hace 11 meses</span>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Excelentes profesionales en el área. Gracias Ivonne, Gracias Laura, Gracias Ana María y gracias a todo el personal auxiliar por toda la atención brindada. Regresé contenta a mi tierra.</p>
+        <div class="review-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          <span class="review-badge-text">Google Maps</span>
+        </div>
+      </div>
+
+      <div class="review-card reveal stagger-4">
+        <div class="review-header">
+          <div class="review-avatar" style="background:#DB2777;">R</div>
+          <div class="review-meta">
+            <strong>Rosemary Parody</strong>
+            <span>Hace 2 años</span>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Excelente servicio, son muy profesionales. Me encanta la atención.</p>
+        <div class="review-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          <span class="review-badge-text">Google Maps</span>
+        </div>
+      </div>
+
+      <div class="review-card reveal stagger-5">
+        <div class="review-header">
+          <div class="review-avatar" style="background:#059669;">G</div>
+          <div class="review-meta">
+            <strong>Gemalchemy</strong>
+            <span>Hace un año</span>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Amabilidad, profesionalidad y trabajo fino! La Dra Laura Posada me ha hecho una limpieza bucal excelente y con muy buenos consejos! Muchísimas gracias!</p>
+        <div class="review-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          <span class="review-badge-text">Google Maps</span>
+        </div>
+      </div>
+
+      <div class="review-card reveal stagger-6">
+        <div class="review-header">
+          <div class="review-avatar" style="background:#0D6EFD;">J</div>
+          <div class="review-meta">
+            <strong>Justin</strong>
+            <span>1 year ago</span>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">I highly recommend this clinic. They are exceptionally friendly, honest, and pay attention to detail while offering fair prices without charging you for treatments you don't need. I will return for any future treatment if in the area.</p>
+        <div class="review-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          <span class="review-badge-text">Google Maps</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="reviews-footer reveal">
+      <a href="https://maps.app.goo.gl/1zA1uP8cgnPLSsXf6" target="_blank" rel="noopener" class="reviews-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        <span data-i18n="rev_link">Ver todas las reseñas en Google</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTODOS DE PAGO -->
+<div class="payment-strip">
+  <div class="container">
+    <div class="payment-inner">
+      <span class="payment-label" data-i18n="pay_label">Aceptamos</span>
+      <div class="payment-cards">
+        <!-- Visa -->
+        <svg class="card-logo" viewBox="0 0 80 36" xmlns="http://www.w3.org/2000/svg">
+          <rect width="80" height="36" rx="5" fill="#1A1F71"/>
+          <text x="40" y="25" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="1">VISA</text>
+        </svg>
+        <!-- Mastercard -->
+        <svg class="card-logo" viewBox="0 0 80 36" xmlns="http://www.w3.org/2000/svg">
+          <rect width="80" height="36" rx="5" fill="#252525"/>
+          <circle cx="30" cy="18" r="12" fill="#EB001B"/>
+          <circle cx="50" cy="18" r="12" fill="#F79E1B"/>
+          <path d="M40 8.5a12 12 0 0 1 0 19 12 12 0 0 1 0-19z" fill="#FF5F00"/>
+        </svg>
+        <!-- Maestro -->
+        <svg class="card-logo" viewBox="0 0 80 36" xmlns="http://www.w3.org/2000/svg">
+          <rect width="80" height="36" rx="5" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+          <circle cx="30" cy="18" r="12" fill="#0099DF"/>
+          <circle cx="50" cy="18" r="12" fill="#CC0000"/>
+          <path d="M40 8.5a12 12 0 0 1 0 19 12 12 0 0 1 0-19z" fill="#7700CC" opacity="0.7"/>
+          <text x="40" y="31" font-family="Arial, sans-serif" font-size="6.5" fill="#333" text-anchor="middle" font-style="italic" font-weight="bold">maestro</text>
+        </svg>
+        <!-- American Express -->
+        <svg class="card-logo" viewBox="0 0 80 36" xmlns="http://www.w3.org/2000/svg">
+          <rect width="80" height="36" rx="5" fill="#2E77BC"/>
+          <text x="40" y="16" font-family="Arial, sans-serif" font-size="7" fill="white" text-anchor="middle" font-weight="bold" letter-spacing="0.5">AMERICAN</text>
+          <text x="40" y="26" font-family="Arial, sans-serif" font-size="7" fill="white" text-anchor="middle" font-weight="bold" letter-spacing="0.5">EXPRESS</text>
+        </svg>
+        <!-- Diners Club -->
+        <svg class="card-logo" viewBox="0 0 80 36" xmlns="http://www.w3.org/2000/svg">
+          <rect width="80" height="36" rx="5" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+          <circle cx="33" cy="18" r="11" fill="none" stroke="#004A97" stroke-width="2"/>
+          <circle cx="47" cy="18" r="11" fill="none" stroke="#004A97" stroke-width="2"/>
+          <text x="40" y="30" font-family="Arial, sans-serif" font-size="5.5" fill="#004A97" text-anchor="middle" font-weight="bold">DINERS CLUB</text>
+        </svg>
+      </div>
+    </div>
+    <p class="payment-note" data-i18n="pay_note">Pagos seguros con todas las tarjetas débito y crédito</p>
+  </div>
+</div>
+
+<!-- HORARIOS -->
+<section class="schedule" id="horarios">
+  <div class="container">
+    <div class="schedule-inner">
+      <div class="schedule-content reveal">
+        <p class="section-label" data-i18n="sch_label">Horario de atención</p>
+        <h2 class="section-title" data-i18n="sch_title">Cuándo estamos disponibles</h2>
+        <p class="section-subtitle" data-i18n="sch_subtitle">Atendemos de lunes a sábado. Agenda tu cita por WhatsApp cuando quieras.</p>
+        <br><br>
+        <a href="https://wa.me/573008085248?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20una%20cita%20en%20Clinioral" class="btn-primary" target="_blank" rel="noopener" style="display:inline-flex">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span data-i18n="sch_cta">Pedir cita ahora</span>
+        </a>
+      </div>
+      <div class="reveal" style="transition-delay:0.2s">
+        <div class="schedule-table">
+          <div class="schedule-row"><span class="schedule-day" data-i18n="day_mon">Lunes</span><span class="schedule-time">8:00 a.m. — 6:00 p.m.</span></div>
+          <div class="schedule-row"><span class="schedule-day" data-i18n="day_tue">Martes</span><span class="schedule-time">8:00 a.m. — 5:30 p.m.</span></div>
+          <div class="schedule-row"><span class="schedule-day" data-i18n="day_wed">Miércoles</span><span class="schedule-time">7:30 a.m. — 5:30 p.m.</span></div>
+          <div class="schedule-row"><span class="schedule-day" data-i18n="day_thu">Jueves</span><span class="schedule-time">8:00 a.m. — 5:30 p.m.</span></div>
+          <div class="schedule-row"><span class="schedule-day" data-i18n="day_fri">Viernes</span><span class="schedule-time">8:00 a.m. — 5:30 p.m.</span></div>
+          <div class="schedule-row"><span class="schedule-day" data-i18n="day_sat">Sábado</span><span class="schedule-time">8:00 a.m. — 11:40 a.m.</span></div>
+          <div class="schedule-row"><span class="schedule-day" data-i18n="day_sun">Domingo</span><span class="schedule-closed" data-i18n="closed">Cerrado</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="reveal">
+        <p class="section-label" data-i18n="con_label">Contacto</p>
+        <h2 class="section-title" data-i18n="con_title">Estamos en Santa Marta</h2>
+        <p class="section-subtitle" data-i18n="con_subtitle">Visítanos o contáctanos por WhatsApp para agendar tu cita.</p>
+        <div class="contact-card">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong data-i18n="con_addr_label">Dirección</strong>
+              <span>Calle 26 #7-56, Comuna 2<br>Santa Marta, Magdalena</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14z"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong data-i18n="con_phone_label">Teléfono / WhatsApp</strong>
+              <a href="https://wa.me/573008085248" target="_blank" rel="noopener">300 808 5248</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Instagram</strong>
+              <a href="https://www.instagram.com/clinioralsm/" target="_blank" rel="noopener">@clinioralsm</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.2s">
+        <div class="contact-form">
+          <h3 data-i18n="form_title">Solicita información</h3>
+          <p class="form-subtitle" data-i18n="form_subtitle">Déjanos tu mensaje y te contactamos a la brevedad.</p>
+          <form onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre" data-i18n="form_name">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" data-i18n-ph="form_name_ph" required>
+              </div>
+              <div class="form-group">
+                <label for="telefono" data-i18n="form_phone">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="Tu número" data-i18n-ph="form_phone_ph">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="servicio" data-i18n="form_service">Servicio de interés</label>
+              <select id="servicio" name="servicio">
+                <option value="" data-i18n="form_select_default">Selecciona un servicio</option>
+                <option data-i18n="s1_name">Ortodoncia</option>
+                <option data-i18n="s2_name">Endodoncia</option>
+                <option data-i18n="s3_name">Extracción Dental</option>
+                <option data-i18n="s4_name">Limpieza e Higiene Bucodental</option>
+                <option data-i18n="s5_name">Prótesis Dental</option>
+                <option data-i18n="s6_name">Blanqueamiento Dental</option>
+                <option data-i18n="s7_name">Implantes Dentales</option>
+                <option data-i18n="opt_general">Consulta general</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensaje" data-i18n="form_msg">Mensaje (opcional)</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos en qué podemos ayudarte..." data-i18n-ph="form_msg_ph"></textarea>
+            </div>
+            <button type="submit" class="form-submit" data-i18n="form_submit">Enviar por WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#inicio" class="footer-logo">
+          <img src="assets/logo.jpg" alt="Centro Odontológico Clinioral" style="height:56px;width:auto;border-radius:8px;background:white;padding:4px 10px;">
+        </a>
+        <p class="footer-desc" data-i18n="footer_desc">Tu salud bucal es nuestra prioridad. Atendemos con dedicación y profesionalismo en Santa Marta, Magdalena.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/clinioralsm/" target="_blank" rel="noopener" class="footer-social-link" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://wa.me/573008085248" target="_blank" rel="noopener" class="footer-social-link" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_col1">Servicios</h4>
+        <ul class="footer-links">
+          <li><a href="#servicios" data-i18n="s1_name">Ortodoncia</a></li>
+          <li><a href="#servicios" data-i18n="s2_name">Endodoncia</a></li>
+          <li><a href="#servicios" data-i18n="s3_name">Extracción Dental</a></li>
+          <li><a href="#servicios" data-i18n="footer_s4">Limpieza Bucodental</a></li>
+          <li><a href="#servicios" data-i18n="s5_name">Prótesis Dental</a></li>
+          <li><a href="#servicios" data-i18n="footer_s6">Blanqueamiento</a></li>
+          <li><a href="#servicios" data-i18n="s7_name">Implantes Dentales</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_col2">Clínica</h4>
+        <ul class="footer-links">
+          <li><a href="#nosotros" data-i18n="about_label">Sobre nosotros</a></li>
+          <li><a href="#horarios" data-i18n="nav_hours">Horarios</a></li>
+          <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
+          <li><a href="https://wa.me/573008085248" target="_blank" rel="noopener" data-i18n="footer_book">Pedir cita</a></li>
+          <li><a href="https://www.instagram.com/clinioralsm/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copyright">© 2026 Centro Odontológico Clinioral · Santa Marta, Magdalena</span>
+      <span class="footer-copyright">Calle 26 #7-56 · 300 808 5248</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/573008085248?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20una%20cita%20en%20Clinioral"
+   class="whatsapp-float" target="_blank" rel="noopener" aria-label="Pedir cita por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // ─── i18n ─────────────────────────────────────────────────────────────────
+  const T = {
+    es: {
+      nav_about:'Nosotros', nav_services:'Servicios', nav_hours:'Horarios',
+      nav_gallery:'Galería', nav_contact:'Contacto', nav_cta:'Pedir cita',
+      hero_badge:'Centro Odontológico · Santa Marta',
+      hero_title:'Tu sonrisa <em>merece</em><br>el mejor cuidado',
+      hero_subtitle:'En Clinioral tratamos cada paciente con dedicación y profesionalismo. Tecnología moderna y un equipo comprometido con tu salud bucal.',
+      hero_cta1:'Pedir cita por WhatsApp', hero_cta2:'Ver servicios',
+      hero_float_strong:'Lunes a Sábado', hero_float_span:'Atención presencial',
+      hero_scroll:'Descubrir',
+      about_label:'Sobre nosotros',
+      about_title:'Cuidamos tu salud bucal con dedicación',
+      about_p1:'En el Centro Odontológico Clinioral de Santa Marta nos dedicamos a brindar atención odontológica de calidad, combinando profesionalismo y calidez humana en cada consulta.',
+      about_p2:'Contamos con profesionales comprometidos con tu bienestar, utilizando tecnología actualizada para ofrecerte tratamientos eficaces y seguros en un ambiente cómodo y tranquilo.',
+      about_li1:'Tratamientos personalizados para cada paciente',
+      about_li2:'Equipo profesional y comprometido',
+      about_li3:'Atención de lunes a sábado',
+      about_li4:'Ubicados en el corazón de Santa Marta, Magdalena',
+      srv_label:'Nuestros servicios',
+      srv_title:'Todo lo que tu boca necesita',
+      srv_subtitle:'Ofrecemos una amplia gama de tratamientos para cuidar tu salud bucal y darte la sonrisa que siempre quisiste.',
+      s1_name:'Ortodoncia', s1_desc:'Alineación de dientes y corrección de la mordida mediante brackets o alineadores para una sonrisa funcional y estética.',
+      s2_name:'Endodoncia', s2_desc:'Tratamiento de conductos para eliminar infecciones internas y salvar el diente natural, aliviando el dolor de forma efectiva.',
+      s3_name:'Extracción Dental', s3_desc:'Procedimiento seguro y mínimamente invasivo para la remoción de dientes dañados con manejo adecuado del dolor.',
+      s4_name:'Limpieza e Higiene Bucodental', s4_desc:'Profilaxis dental profesional para eliminar sarro, placa y manchas, manteniendo tus dientes sanos y tu aliento fresco.',
+      s5_name:'Prótesis Dental', s5_desc:'Reposición de dientes perdidos con prótesis fijas o removibles diseñadas para restaurar la función masticatoria y la estética.',
+      s6_name:'Blanqueamiento Dental', s6_desc:'Tratamiento estético para aclarar el tono de tus dientes de manera segura y eficaz, logrando una sonrisa más brillante.',
+      s7_name:'Implantes Dentales', s7_desc:'Reemplazo permanente de raíces dentales con titanio, para sostener coronas de apariencia y función completamente natural.',
+      gal_label:'Nuestros casos', gal_title:'Resultados reales de nuestros pacientes',
+      gal_subtitle:'Cada sonrisa es un trabajo único. Estos son algunos de los tratamientos que hemos realizado en Clinioral.',
+      gal_tag_ab:'Caso real · Antes y después', gal_tag_final:'Caso real · Resultado final',
+      gal_link:'Ver servicio', gal_s3:'Diseño de Sonrisa',
+      rev_label:'Reseñas de Google', rev_title:'Lo que dicen nuestros pacientes',
+      rev_subtitle:'Opiniones reales de pacientes en Google Maps. Todos los tratamientos, una misma experiencia.',
+      rev_link:'Ver todas las reseñas en Google',
+      pay_label:'Aceptamos', pay_note:'Pagos seguros con todas las tarjetas débito y crédito',
+      sch_label:'Horario de atención', sch_title:'Cuándo estamos disponibles',
+      sch_subtitle:'Atendemos de lunes a sábado. Agenda tu cita por WhatsApp cuando quieras.',
+      sch_cta:'Pedir cita ahora',
+      day_mon:'Lunes', day_tue:'Martes', day_wed:'Miércoles', day_thu:'Jueves',
+      day_fri:'Viernes', day_sat:'Sábado', day_sun:'Domingo', closed:'Cerrado',
+      con_label:'Contacto', con_title:'Estamos en Santa Marta',
+      con_subtitle:'Visítanos o contáctanos por WhatsApp para agendar tu cita.',
+      con_addr_label:'Dirección', con_phone_label:'Teléfono / WhatsApp',
+      form_title:'Solicita información',
+      form_subtitle:'Déjanos tu mensaje y te contactamos a la brevedad.',
+      form_name:'Nombre', form_phone:'Teléfono', form_service:'Servicio de interés',
+      form_msg:'Mensaje (opcional)', form_name_ph:'Tu nombre', form_phone_ph:'Tu número',
+      form_msg_ph:'Cuéntanos en qué podemos ayudarte...',
+      form_select_default:'Selecciona un servicio', opt_general:'Consulta general',
+      form_submit:'Enviar por WhatsApp',
+      footer_desc:'Tu salud bucal es nuestra prioridad. Atendemos con dedicación y profesionalismo en Santa Marta, Magdalena.',
+      footer_col1:'Servicios', footer_col2:'Clínica',
+      footer_s4:'Limpieza Bucodental', footer_s6:'Blanqueamiento',
+      footer_book:'Pedir cita',
+      mobile_cta:'Pedir cita por WhatsApp'
+    },
+    en: {
+      nav_about:'About Us', nav_services:'Services', nav_hours:'Hours',
+      nav_gallery:'Gallery', nav_contact:'Contact', nav_cta:'Book Appointment',
+      hero_badge:'Dental Center · Santa Marta',
+      hero_title:'Your smile <em>deserves</em><br>the best care',
+      hero_subtitle:'At Clinioral we treat each patient with dedication and professionalism. Modern technology and a team committed to your oral health.',
+      hero_cta1:'Book via WhatsApp', hero_cta2:'Our Services',
+      hero_float_strong:'Monday to Saturday', hero_float_span:'In-person care',
+      hero_scroll:'Discover',
+      about_label:'About Us',
+      about_title:'We care for your oral health with dedication',
+      about_p1:'At the Clinioral Dental Center in Santa Marta, we are dedicated to providing quality dental care, combining professionalism and human warmth in every consultation.',
+      about_p2:'We have professionals committed to your well-being, using up-to-date technology to offer you effective and safe treatments in a comfortable and peaceful environment.',
+      about_li1:'Personalized treatments for each patient',
+      about_li2:'Professional and committed team',
+      about_li3:'Open Monday through Saturday',
+      about_li4:'Located in the heart of Santa Marta, Magdalena',
+      srv_label:'Our Services',
+      srv_title:'Everything your mouth needs',
+      srv_subtitle:"We offer a wide range of treatments to care for your oral health and give you the smile you've always wanted.",
+      s1_name:'Orthodontics', s1_desc:'Tooth alignment and bite correction through braces or aligners for a functional and aesthetic smile.',
+      s2_name:'Endodontics', s2_desc:'Root canal treatment to eliminate internal infections and save the natural tooth, relieving pain effectively.',
+      s3_name:'Tooth Extraction', s3_desc:'Safe and minimally invasive procedure for the removal of damaged teeth with proper pain management.',
+      s4_name:'Dental Cleaning & Hygiene', s4_desc:'Professional dental prophylaxis to remove tartar, plaque and stains, keeping your teeth healthy and your breath fresh.',
+      s5_name:'Dental Prosthetics', s5_desc:'Replacement of missing teeth with fixed or removable prosthetics designed to restore chewing function and aesthetics.',
+      s6_name:'Teeth Whitening', s6_desc:'Aesthetic treatment to lighten the shade of your teeth safely and effectively, achieving a brighter smile.',
+      s7_name:'Dental Implants', s7_desc:'Permanent replacement of dental roots with titanium, to support crowns of completely natural appearance and function.',
+      gal_label:'Our Cases', gal_title:'Real results from our patients',
+      gal_subtitle:'Every smile is unique. These are some of the treatments we have performed at Clinioral.',
+      gal_tag_ab:'Real case · Before & after', gal_tag_final:'Real case · Final result',
+      gal_link:'View service', gal_s3:'Smile Design',
+      rev_label:'Google Reviews', rev_title:'What our patients say',
+      rev_subtitle:'Real reviews from patients on Google Maps. Every treatment, the same experience.',
+      rev_link:'See all reviews on Google',
+      pay_label:'We accept', pay_note:'Secure payments with all debit and credit cards',
+      sch_label:'Opening Hours', sch_title:'When we are available',
+      sch_subtitle:'We serve Monday through Saturday. Schedule your appointment via WhatsApp anytime.',
+      sch_cta:'Book now',
+      day_mon:'Monday', day_tue:'Tuesday', day_wed:'Wednesday', day_thu:'Thursday',
+      day_fri:'Friday', day_sat:'Saturday', day_sun:'Sunday', closed:'Closed',
+      con_label:'Contact', con_title:'We are in Santa Marta',
+      con_subtitle:'Visit us or contact us via WhatsApp to schedule your appointment.',
+      con_addr_label:'Address', con_phone_label:'Phone / WhatsApp',
+      form_title:'Request information',
+      form_subtitle:'Leave us your message and we will get back to you shortly.',
+      form_name:'Name', form_phone:'Phone', form_service:'Service of interest',
+      form_msg:'Message (optional)', form_name_ph:'Your name', form_phone_ph:'Your number',
+      form_msg_ph:'Tell us how we can help you...',
+      form_select_default:'Select a service', opt_general:'General consultation',
+      form_submit:'Send via WhatsApp',
+      footer_desc:'Your oral health is our priority. We provide dedicated and professional care in Santa Marta, Magdalena.',
+      footer_col1:'Services', footer_col2:'Clinic',
+      footer_s4:'Oral Cleaning', footer_s6:'Whitening',
+      footer_book:'Book Appointment',
+      mobile_cta:'Book via WhatsApp'
+    }
+  };
+
+  function applyLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const v = T[lang][el.dataset.i18n];
+      if (v !== undefined) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const v = T[lang][el.dataset.i18nHtml];
+      if (v !== undefined) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+      const v = T[lang][el.dataset.i18nPh];
+      if (v !== undefined) el.placeholder = v;
+    });
+    const waMsg = lang === 'en'
+      ? 'Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Clinioral'
+      : 'Hola%2C%20me%20gustar%C3%ADa%20pedir%20una%20cita%20en%20Clinioral';
+    document.querySelectorAll('a[href*="wa.me/573008085248?text="]').forEach(a => {
+      a.href = `https://wa.me/573008085248?text=${waMsg}`;
+    });
+  }
+
+  function setLang(lang) {
+    localStorage.setItem('lang', lang);
+    applyLang(lang);
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+  }
+
+  const _initLang = localStorage.getItem('lang') || 'es';
+  setLang(_initLang);
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.lang));
+  });
+
+  // ─── Nav scroll ───────────────────────────────────────────────────────────
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+
+  // ─── Mobile nav ───────────────────────────────────────────────────────────
+  const mobileNav = document.getElementById('mobileNav');
+  const mobileNavClose = document.getElementById('mobileNavClose');
+  const mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
+  const mobileToggle = document.querySelector('.nav-mobile-toggle');
+
+  function openMobileNav() { mobileNav.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeMobileNav() { mobileNav.classList.remove('open'); document.body.style.overflow = ''; }
+
+  mobileToggle.addEventListener('click', openMobileNav);
+  mobileNavClose.addEventListener('click', closeMobileNav);
+  mobileNavBackdrop.addEventListener('click', closeMobileNav);
+  document.querySelectorAll('.mobile-nav-link, .mobile-nav-cta').forEach(a => {
+    a.addEventListener('click', closeMobileNav);
+  });
+
+  // ─── Scroll Video Hero ────────────────────────────────────────────────────
+  (function() {
+    const video = document.getElementById('heroVideo');
+    const hero  = document.getElementById('inicio');
+    const fill  = document.getElementById('progressFill');
+    const overlay = document.getElementById('heroOverlay');
+    if (!video || !hero) return;
+
+    const isMobile      = window.matchMedia('(max-width: 768px)').matches;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ── Mobile / reduced-motion: autoplay en loop, sin scroll-driven ──────
+    if (isMobile || prefersReduced) {
+      video.play().catch(() => {});
+      return;
+    }
+
+    // ── Desktop: scrubbing manual con interpolación suave ─────────────────
+    // Quitamos autoplay para tomar control total
+    video.removeAttribute('autoplay');
+    video.pause();
+    video.currentTime = 0;
+
+    let isReady = false;
+    video.addEventListener('loadedmetadata', () => {
+      isReady = true;
+      console.log('[Hero Video] Listo —', video.duration.toFixed(2) + 's');
+    });
+    video.addEventListener('error', () => {
+      console.error('[Hero Video] Error', video.error?.code, video.currentSrc);
+    });
+    video.load();
+
+    // Calcula progreso 0–1 basándose en la posición actual del scroll
+    function getProgress() {
+      const rect = hero.getBoundingClientRect();
+      const scrollable = hero.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return 0;
+      return Math.min(1, Math.max(0, -rect.top / scrollable));
+    }
+
+    // LERP: factor de suavizado por frame (0.12 = muy suave, 0.25 = rápido)
+    // A 60fps con 0.12, el video llega al 99% del target en ~530ms
+    const LERP = 0.12;
+    let smoothProgress = 0; // progreso suavizado (persigue al real con lerp)
+
+    function tick() {
+      requestAnimationFrame(tick);
+      if (!isReady || !video.duration) return;
+
+      const target = getProgress();
+
+      // Interpola suavemente hacia el progreso real del scroll
+      smoothProgress += (target - smoothProgress) * LERP;
+
+      // Solo hace seek si la diferencia supera 20ms de video (evita seeks innecesarios)
+      const targetTime = smoothProgress * video.duration;
+      if (Math.abs(video.currentTime - targetTime) > 0.02) {
+        video.currentTime = targetTime;
+      }
+
+      // Barra de progreso
+      if (fill) fill.style.width = (smoothProgress * 100) + '%';
+
+      // Fade-out del texto: desaparece en el primer 35% del recorrido
+      if (overlay) overlay.style.opacity = Math.max(0, 1 - smoothProgress / 0.35);
+    }
+
+    requestAnimationFrame(tick); // arranca el loop — no necesita eventos de scroll
+  })();
+
+  // ─── Scroll reveals ───────────────────────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+  // ─── Form → WhatsApp ──────────────────────────────────────────────────────
+  function handleSubmit(e) {
+    e.preventDefault();
+    const lang = localStorage.getItem('lang') || 'es';
+    const nombre = document.getElementById('nombre').value;
+    const telefono = document.getElementById('telefono').value;
+    const servicio = document.getElementById('servicio').value;
+    const mensaje = document.getElementById('mensaje').value;
+    let text;
+    if (lang === 'en') {
+      text = `Hello, my name is ${nombre}`;
+      if (telefono) text += `, my phone is ${telefono}`;
+      if (servicio) text += `. I'm interested in: ${servicio}`;
+      if (mensaje) text += `. ${mensaje}`;
+      text += '. Could you help me?';
+    } else {
+      text = `Hola, me llamo ${nombre}`;
+      if (telefono) text += `, mi teléfono es ${telefono}`;
+      if (servicio) text += `. Me interesa el servicio de: ${servicio}`;
+      if (mensaje) text += `. ${mensaje}`;
+      text += '. ¿Podrían orientarme?';
+    }
+    window.open(`https://wa.me/573008085248?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  // ─── Smooth scroll ────────────────────────────────────────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
